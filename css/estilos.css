@@ -58,15 +58,6 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   padding: 8rem 0 4.5rem;
   background: radial-gradient(38rem 20rem at 80% 50%, #0b4a53, transparent);
 }
-.portada::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--linea) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 56px 56px;
-  opacity: .3;
-  -webkit-mask-image: linear-gradient(#000, transparent);
-  mask-image: linear-gradient(#000, transparent);
-}
 .portada .container { position: relative; }
 .entrada { max-width: 36rem; margin: 1.5rem 0 2rem; font-size: 1.15rem; color: var(--suave); }
 .acciones { display: flex; flex-wrap: wrap; gap: .85rem; }
@@ -85,9 +76,27 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .red-nodo rect { fill: var(--fondo-2); stroke: var(--linea); stroke-width: 2; }
 .red .red-estado { font-size: 15.5px; font-weight: 400; fill: var(--cian); }
 
+/* ---------- Fondo con movimiento, detrás de toda la página ---------- */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.fondo::before, .fondo::after { content: ""; position: absolute; }
+.fondo::before {
+  inset: -56px;
+  background: linear-gradient(var(--linea) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 56px 56px;
+  opacity: .28;
+  animation: cuadricula 14s linear infinite;
+}
+.fondo::after {
+  inset: -25%;
+  background: radial-gradient(closest-side, #0e5963, transparent) 10% 15% / 60% 55% no-repeat, radial-gradient(closest-side, #0b4a53, transparent) 90% 90% / 65% 60% no-repeat;
+  opacity: .75;
+  animation: brillo 18s ease-in-out infinite alternate;
+}
+@keyframes cuadricula { to { transform: translate(56px, 56px); } }
+@keyframes brillo { from { transform: translate(-9%, -7%); } to { transform: translate(9%, 8%); } }
+
 /* ---------- Secciones ---------- */
 .seccion { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
-.seccion-alterna { background: var(--fondo-2); }
+.seccion-alterna { background: rgb(7 56 64 / .8); }
 .bajada { max-width: 38rem; margin-top: 1rem; color: var(--suave); }
 
 /* Qué automatizamos: lo que pasa y lo que resulta */
@@ -115,7 +124,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .recorrido li { position: relative; padding: 0 0 1rem 2rem; font-weight: 600; line-height: 1.35; }
 .recorrido li:last-child { padding-bottom: 0; }
 .recorrido li::before { content: ""; position: absolute; z-index: 1; left: 0; top: .2rem; width: 1rem; height: 1rem; border: 2px solid var(--cian); border-radius: 50%; background: var(--fondo); }
-.recorrido li:last-child::before { background: var(--cian); }
+.recorrido li:last-child::before { --relleno: var(--cian); background: var(--cian); }
 .recorrido li:not(:last-child)::after { content: ""; position: absolute; left: calc(.5rem - 1px); top: 1.2rem; bottom: -.2rem; width: 2px; background: var(--borde-campo); }
 @media (min-width: 576px) {
   .recorrido { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
@@ -219,22 +228,32 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 
 /* ---------- Movimiento ---------- */
 /* Portada: los textos suben suavemente al cargar. */
-.portada h1, .portada .entrada, .portada .acciones { animation: subir .7s cubic-bezier(.2, .8, .3, 1) both; }
+.portada h1, .portada .entrada, .portada .acciones { animation: subir .7s cubic-bezier(.2, .8, .3, 1) backwards; }
 .portada .entrada { animation-delay: .12s; }
 .portada .acciones { animation-delay: .24s; }
 @keyframes subir { from { opacity: 0; transform: translateY(1rem); } }
 .red { transition: transform .6s ease-out; }
 
 /* Al bajar: js/main.js pone "revelar" y luego "visible". Sin JavaScript nada se esconde. */
-.revelar { opacity: 0; transform: translateY(1.5rem); }
+.revelar { opacity: 0; transform: translateY(var(--desde, 1.5rem)); }
 .revelar.visible { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .3, 1); transition-delay: calc(var(--turno, 0) * .09s); }
 
-/* Recorrido: la línea se dibuja y los nodos se encienden en orden. */
-.recorrido.espera li::before { animation: encender .35s ease-out both paused; animation-delay: calc(var(--n) * .4s + .3s); }
-.recorrido.espera li::after { transform-origin: 0 0; animation: dibujar .4s linear both paused; animation-delay: calc(var(--n) * .4s + .5s); }
+@media print { .revelar { opacity: 1; transform: none; } }
+
+/* Recorrido: la línea se dibuja, los nodos se encienden en orden y vuelve a empezar. */
+.recorrido.espera li::before, .recorrido.espera li::after { animation: encender 7s ease-out infinite both paused; animation-delay: calc(var(--n) * .5s + .3s); }
+.recorrido.espera li::after { transform-origin: 0 0; animation-name: dibujar; animation-timing-function: linear; animation-delay: calc(var(--n) * .5s + .45s); }
 .recorrido.corre li::before, .recorrido.corre li::after { animation-play-state: running; }
-@keyframes encender { from { border-color: var(--borde-campo); background: var(--fondo); } 50% { box-shadow: 0 0 0 .4rem rgb(95 227 208 / .3); } }
-@keyframes dibujar { from { transform: scale(var(--linea-x, 1), var(--linea-y, 0)); } }
+@keyframes encender {
+  0%, 100% { border-color: var(--borde-campo); background: var(--fondo); }
+  3% { box-shadow: 0 0 0 .4rem rgb(95 227 208 / .3); }
+  6%, 94% { border-color: var(--cian); background: var(--relleno, var(--fondo)); box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes dibujar {
+  0% { transform: scale(var(--linea-x, 1), var(--linea-y, 0)); }
+  6%, 94% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
 @media (min-width: 576px) { .recorrido { --linea-x: 0; --linea-y: 1; } }
 
 /* Botones: se levantan un poco, solo donde hay mouse. */

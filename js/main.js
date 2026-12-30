@@ -6,15 +6,13 @@ menu.addEventListener("click", (evento) => {
   }
 });
 
-// Demo de chat: los mensajes aparecen uno a uno cuando la sección se ve.
+// Demo de chat: los mensajes aparecen uno a uno cada vez que la sección se ve.
 // Los textos están en el HTML; aquí solo se activa la animación del CSS.
 const demo = document.getElementById("demo");
-new IntersectionObserver((entradas, observador) => {
-  if (entradas.some((entrada) => entrada.isIntersecting)) {
-    demo.classList.add("animar");
-    observador.disconnect();
-  }
-}, { threshold: 0.15 }).observe(demo);
+new IntersectionObserver(([entrada]) => {
+  if (!entrada.isIntersecting) demo.classList.remove("animar");
+  else if (entrada.intersectionRatio >= 0.15) demo.classList.add("animar");
+}, { threshold: [0, 0.15] }).observe(demo);
 
 // Formulario: revisa los campos, arma el mensaje y abre WhatsApp.
 const NUMERO = "573008446583";
@@ -72,29 +70,33 @@ vigia.observe(formulario);
 
 // Animaciones. Si la persona pidió menos movimiento en su equipo, no se activan.
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  // Al bajar: cada bloque aparece cuando entra en la pantalla, uno tras otro.
-  const bloques = [...document.querySelectorAll(
-    ".seccion h2, .bajada, .flujos li, .otros > div, .trabajo, .comparar, .pasos li, .accordion, .formulario"
-  )].filter((bloque) => bloque.getBoundingClientRect().top > window.innerHeight);
+  // Cada bloque aparece al entrar en la pantalla y se esconde al salir, para que se repita.
   const alAparecer = new IntersectionObserver((entradas) => {
-    entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }, turno) => {
-      target.style.setProperty("--turno", Math.min(turno, 4));
-      target.classList.add("visible");
-      alAparecer.unobserve(target);
+    let turno = 0;
+    entradas.forEach(({ target, isIntersecting, intersectionRatio, boundingClientRect }) => {
+      if (!isIntersecting) {
+        // Se aparta hacia el lado por donde salió, y vuelve a entrar desde ahí.
+        target.style.setProperty("--desde", boundingClientRect.top < 0 ? "-1.5rem" : "1.5rem");
+        target.classList.remove("visible");
+      } else if (intersectionRatio >= 0.1 && !target.classList.contains("visible")) {
+        target.style.setProperty("--turno", Math.min(turno++, 4));
+        target.classList.add("visible");
+      }
     });
-  }, { threshold: 0.1 });
-  bloques.forEach((bloque) => {
-    bloque.classList.add("revelar");
+  }, { threshold: [0, 0.1] });
+  document.querySelectorAll(
+    ".portada h1, .entrada, .acciones, .seccion h2, .bajada, .flujos li, .otros > div, .trabajo, .comparar, .pasos li, .accordion, .formulario"
+  ).forEach((bloque) => {
+    // Lo que ya se ve al cargar no se esconde.
+    const seVe = bloque.getBoundingClientRect().top <= window.innerHeight;
+    bloque.classList.add("revelar", ...(seVe ? ["visible"] : []));
     alAparecer.observe(bloque);
   });
 
-  // Trabajos: los nodos se encienden en orden cuando se ve el recorrido.
+  // Trabajos: los nodos se encienden en orden una y otra vez, solo mientras se ven.
   const alRecorrer = new IntersectionObserver((entradas) => {
-    entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }) => {
-      target.classList.add("corre");
-      alRecorrer.unobserve(target);
-    });
-  }, { threshold: 0.6 });
+    entradas.forEach(({ target, isIntersecting }) => target.classList.toggle("corre", isIntersecting));
+  });
   document.querySelectorAll(".recorrido").forEach((recorrido) => {
     [...recorrido.children].forEach((nodo, n) => nodo.style.setProperty("--n", n));
     recorrido.classList.add("espera");
