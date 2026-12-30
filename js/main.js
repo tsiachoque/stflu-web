@@ -57,8 +57,15 @@ formulario.addEventListener("submit", (evento) => {
   aviso.append("Si WhatsApp no se abrió, ", respaldo, ".");
 });
 
-// El botón flotante se esconde mientras se ve el formulario, para no taparlo.
+// El botón flotante se esconde en la portada y en el formulario, que ya tienen su botón.
 const flotante = document.getElementById("flotante");
-new IntersectionObserver(([entrada]) => {
-  flotante.classList.toggle("oculto", entrada.isIntersecting);
-}).observe(formulario);
+const visibles = new Set();
+const vigia = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (entrada.isIntersecting) visibles.add(entrada.target);
+    else visibles.delete(entrada.target);
+  });
+  flotante.classList.toggle("oculto", visibles.size > 0);
+});
+vigia.observe(document.getElementById("inicio"));
+vigia.observe(formulario);
