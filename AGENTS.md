@@ -1,6 +1,7 @@
 # Proyecto: Sitio web de STFLU
 
-STFLU es mi empresa de automatización con IA para negocios locales de **Ibagué, Tolima (Colombia)**.
+STFLU es mi empresa de automatización con IA, con base en **Ibagué, Tolima (Colombia)**, para empresas de cualquier tamaño y sector
+(contables, cartera, salud, comercio, servicios y muchas más).
 Vendemos por resultados: asistentes de WhatsApp con IA, citas y recordatorios, software a la medida,
 reportes automáticos, integraciones y páginas web. El cliente nunca administra nada.
 
