@@ -25,11 +25,24 @@ Todo botón importante termina en WhatsApp: `https://wa.me/573008446583` (+57 30
 ## Estructura
 ```
 index.html          # página principal (una sola página con secciones)
-css/estilos.css     # cuando el CSS crezca, se saca del HTML aquí
-js/main.js          # menú, demo de chat, formulario a WhatsApp
+css/estilos.css     # todos los estilos y animaciones
+js/main.js          # menú, demo de chat, formulario a WhatsApp, activar animaciones
 img/                # imágenes optimizadas (WebP o SVG)
 docs/               # decisiones y pendientes
 ```
+
+## Estado actual (30 de diciembre de 2026)
+- **En vivo:** https://tsiachoque.github.io/stflu-web/ (repositorio `tsiachoque/stflu-web`). Subir a `main` publica solo, en 1 o 2 minutos.
+- **Secciones, en orden:** `inicio`, `soluciones`, `ejemplos`, `trabajos`, `antes-despues`, `como-funciona`, `cobro`, `preguntas`, `contacto`.
+- **`trabajos`:** dos trabajos reales, en uso y con permiso del cliente. Se muestran sin nombre ni logo; preguntar antes de ponerlos.
+- **Animaciones** (CSS, activadas desde `js/main.js`):
+  - `.revelar` / `.visible`: los bloques aparecen al entrar en pantalla y se repiten al volver.
+  - `.recorrido` con `.espera` / `.corre`: los nodos de `trabajos` se encienden en ciclo de 7 s.
+  - `#demo` con `.animar`: el chat empieza de nuevo al volver a la sección.
+  - `.fondo`: cuadrícula y brillos en movimiento. En menos de 768px solo se mueve la cuadrícula.
+- Sin JavaScript o con movimiento reducido, todo el contenido se debe ver igual.
+- Si no se ven animaciones en Windows: activar Configuración > Accesibilidad > Efectos visuales > Efectos de animación.
+- Pendientes y decisiones: `docs/pendientes.md`.
 
 ## Reglas
 - Primero planear (modo plan) y esperar mi aprobación antes de cambios grandes.
