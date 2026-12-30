@@ -69,3 +69,47 @@ const vigia = new IntersectionObserver((entradas) => {
 });
 vigia.observe(document.getElementById("inicio"));
 vigia.observe(formulario);
+
+// Animaciones. Si la persona pidió menos movimiento en su equipo, no se activan.
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Al bajar: cada bloque aparece cuando entra en la pantalla, uno tras otro.
+  const bloques = [...document.querySelectorAll(
+    ".seccion h2, .bajada, .flujos li, .otros > div, .trabajo, .comparar, .pasos li, .accordion, .formulario"
+  )].filter((bloque) => bloque.getBoundingClientRect().top > window.innerHeight);
+  const alAparecer = new IntersectionObserver((entradas) => {
+    entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }, turno) => {
+      target.style.setProperty("--turno", Math.min(turno, 4));
+      target.classList.add("visible");
+      alAparecer.unobserve(target);
+    });
+  }, { threshold: 0.1 });
+  bloques.forEach((bloque) => {
+    bloque.classList.add("revelar");
+    alAparecer.observe(bloque);
+  });
+
+  // Trabajos: los nodos se encienden en orden cuando se ve el recorrido.
+  const alRecorrer = new IntersectionObserver((entradas) => {
+    entradas.filter((entrada) => entrada.isIntersecting).forEach(({ target }) => {
+      target.classList.add("corre");
+      alRecorrer.unobserve(target);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll(".recorrido").forEach((recorrido) => {
+    [...recorrido.children].forEach((nodo, n) => nodo.style.setProperty("--n", n));
+    recorrido.classList.add("espera");
+    alRecorrer.observe(recorrido);
+  });
+
+  // Portada: la red de nodos sigue un poco al mouse. En celular no aplica.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const portada = document.getElementById("inicio");
+    const red = portada.querySelector(".red");
+    portada.addEventListener("pointermove", (evento) => {
+      const x = (evento.clientX / window.innerWidth - 0.5) * 20;
+      const y = (evento.clientY / window.innerHeight - 0.5) * 20;
+      red.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    portada.addEventListener("pointerleave", () => { red.style.transform = ""; });
+  }
+}

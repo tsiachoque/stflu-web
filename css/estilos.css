@@ -218,6 +218,32 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .flotante.oculto { visibility: hidden; }
 
 /* ---------- Movimiento ---------- */
+/* Portada: los textos suben suavemente al cargar. */
+.portada h1, .portada .entrada, .portada .acciones { animation: subir .7s cubic-bezier(.2, .8, .3, 1) both; }
+.portada .entrada { animation-delay: .12s; }
+.portada .acciones { animation-delay: .24s; }
+@keyframes subir { from { opacity: 0; transform: translateY(1rem); } }
+.red { transition: transform .6s ease-out; }
+
+/* Al bajar: js/main.js pone "revelar" y luego "visible". Sin JavaScript nada se esconde. */
+.revelar { opacity: 0; transform: translateY(1.5rem); }
+.revelar.visible { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .3, 1); transition-delay: calc(var(--turno, 0) * .09s); }
+
+/* Recorrido: la línea se dibuja y los nodos se encienden en orden. */
+.recorrido.espera li::before { animation: encender .35s ease-out both paused; animation-delay: calc(var(--n) * .4s + .3s); }
+.recorrido.espera li::after { transform-origin: 0 0; animation: dibujar .4s linear both paused; animation-delay: calc(var(--n) * .4s + .5s); }
+.recorrido.corre li::before, .recorrido.corre li::after { animation-play-state: running; }
+@keyframes encender { from { border-color: var(--borde-campo); background: var(--fondo); } 50% { box-shadow: 0 0 0 .4rem rgb(95 227 208 / .3); } }
+@keyframes dibujar { from { transform: scale(var(--linea-x, 1), var(--linea-y, 0)); } }
+@media (min-width: 576px) { .recorrido { --linea-x: 0; --linea-y: 1; } }
+
+/* Botones: se levantan un poco, solo donde hay mouse. */
+.btn { transition: transform .2s ease-out, box-shadow .2s ease-out, color .15s, background-color .15s, border-color .15s; }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-3px); }
+  .boton-coral:hover { box-shadow: 0 .6rem 1.6rem rgb(255 90 54 / .35); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
