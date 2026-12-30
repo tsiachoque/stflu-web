@@ -2,7 +2,7 @@
 
 ## Antes de publicar
 - [ ] Poner el logo en `img/` (ideal: SVG o PNG sin fondo) y reemplazar el nombre "STFLU" del encabezado.
-- [ ] Confirmar las respuestas de "Preguntas frecuentes" y la sección "Cobro por resultados": son compromisos con el cliente.
+- [x] Confirmar las respuestas de "Preguntas frecuentes" y la sección "Cobro por resultados" (Tomás las aprobó el 29 de diciembre de 2026).
 - [ ] Agregar la imagen para compartir en redes (`og:image`), cuando esté el logo.
 
 ## Después
