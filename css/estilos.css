@@ -91,6 +91,8 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   opacity: .75;
   animation: brillo 18s ease-in-out infinite alternate;
 }
+/* Celular: los brillos quedan quietos y del tamaño de la pantalla; solo se mueve la cuadrícula. */
+@media (max-width: 767.98px) { .fondo::after { inset: 0; animation: none; } }
 @keyframes cuadricula { to { transform: translate(56px, 56px); } }
 @keyframes brillo { from { transform: translate(-9%, -7%); } to { transform: translate(9%, 8%); } }
 
