@@ -148,3 +148,47 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .animar .active li { animation: aparecer .35s ease-out both; animation-delay: calc(var(--i) * .55s + .15s); }
 @keyframes aparecer { from { opacity: 0; transform: translateY(.6rem); } }
 @media (min-width: 768px) { .chat { padding: 1.5rem; } .chat li { max-width: 72%; } }
+
+/* ---------- Preguntas ---------- */
+.angosto { max-width: 52rem; }
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: var(--linea);
+  --bs-accordion-border-radius: 1.5rem;
+  --bs-accordion-inner-border-radius: 1.4rem;
+  --bs-accordion-btn-padding-y: 1.15rem;
+  --bs-accordion-active-bg: var(--fondo);
+  --bs-accordion-active-color: var(--cian);
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+.accordion-button { font-size: 1.0625rem; font-weight: 700; }
+.accordion-button:focus-visible { outline-offset: -4px; }
+.accordion-body { color: var(--suave); }
+
+/* ---------- Formulario ---------- */
+.formulario { padding: clamp(1.1rem, 4vw, 2rem); border: 1px solid var(--linea); border-radius: 2rem; background: var(--fondo-2); }
+.form-label { font-weight: 600; }
+.form-control, .form-select { min-height: 50px; border-color: var(--borde-campo); border-radius: .9rem; background-color: var(--fondo); }
+.form-control:focus, .form-select:focus { border-color: var(--cian); background-color: var(--fondo); box-shadow: none; }
+.formulario { --bs-form-invalid-color: #ffb3a1; --bs-form-invalid-border-color: #ffb3a1; }
+.invalid-feedback { font-size: .95rem; }
+.boton-whatsapp { width: 100%; }
+.aviso { margin: 0; }
+.aviso:not(:empty) { margin-top: 1rem; }
+.aviso a { color: var(--cian); }
+.nota { color: var(--suave); }
+
+/* ---------- Pie y botón flotante ---------- */
+.pie { padding: 2.5rem 0 6.5rem; border-top: 1px solid var(--linea); color: var(--suave); }
+.pie .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.pie p { margin: 0; }
+.pie .marca { margin-bottom: .4rem; color: var(--texto); }
+.pie-enlace { display: inline-flex; align-items: center; min-height: 44px; color: var(--cian); }
+@media (min-width: 992px) { .pie { padding-bottom: 2.5rem; } }
+.flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 1000; box-shadow: 0 .5rem 1.5rem rgb(2 20 23 / .6); }
+.flotante.oculto { visibility: hidden; }
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

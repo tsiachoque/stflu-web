@@ -15,3 +15,50 @@ new IntersectionObserver((entradas, observador) => {
     observador.disconnect();
   }
 }, { threshold: 0.15 }).observe(demo);
+
+// Formulario: revisa los campos, arma el mensaje y abre WhatsApp.
+const NUMERO = "573008446583";
+const formulario = document.getElementById("formulario");
+const aviso = document.getElementById("aviso");
+const campos = ["nombre", "empresa", "sector", "tarea"].map((id) => document.getElementById(id));
+formulario.noValidate = true; // usamos nuestros propios avisos en español
+
+function revisar(campo) {
+  const vacio = campo.value.trim() === "";
+  campo.classList.toggle("is-invalid", vacio);
+  campo.setAttribute("aria-invalid", String(vacio));
+  return !vacio;
+}
+
+campos.forEach((campo) => campo.addEventListener("input", () => {
+  if (campo.classList.contains("is-invalid")) revisar(campo);
+}));
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  aviso.textContent = "";
+  const conError = campos.filter((campo) => !revisar(campo));
+  if (conError.length > 0) {
+    conError[0].focus();
+    return;
+  }
+
+  const [nombre, empresa, sector, tarea] = campos.map((campo) => campo.value.trim());
+  const mensaje = `Hola, STFLU. Soy ${nombre}, de ${empresa}.\nSector: ${sector}\nQuiero automatizar: ${tarea}`;
+  const enlace = `https://wa.me/${NUMERO}?text=${encodeURIComponent(mensaje)}`;
+  window.open(enlace, "_blank", "noopener");
+
+  // Por si el navegador bloquea la ventana nueva.
+  const respaldo = document.createElement("a");
+  respaldo.href = enlace;
+  respaldo.target = "_blank";
+  respaldo.rel = "noopener";
+  respaldo.textContent = "ábrelo aquí";
+  aviso.append("Si WhatsApp no se abrió, ", respaldo, ".");
+});
+
+// El botón flotante se esconde mientras se ve el formulario, para no taparlo.
+const flotante = document.getElementById("flotante");
+new IntersectionObserver(([entrada]) => {
+  flotante.classList.toggle("oculto", entrada.isIntersecting);
+}).observe(formulario);

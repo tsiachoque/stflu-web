@@ -200,7 +200,63 @@
         </div>
       </div>
     </section>
+
+    <section class="seccion seccion-alterna" id="preguntas">
+      <div class="container angosto">
+        <h2>Preguntas frecuentes</h2>
+        <div class="accordion mt-4" id="lista-preguntas">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r1" aria-expanded="false" aria-controls="r1">¿Mi empresa es muy pequeña o muy grande para esto?</button></h3>
+            <div id="r1" class="accordion-collapse collapse" data-bs-parent="#lista-preguntas"><div class="accordion-body">No. Empezamos por una sola tarea que se repita mucho y crecemos desde ahí. Sirve igual para un equipo de dos personas que para una empresa con varias áreas.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r2" aria-expanded="false" aria-controls="r2">¿Tengo que cambiar los programas que ya uso?</button></h3>
+            <div id="r2" class="accordion-collapse collapse" data-bs-parent="#lista-preguntas"><div class="accordion-body">La idea es que no. Revisamos qué programas usas y te decimos con cuáles nos podemos conectar antes de empezar.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r3" aria-expanded="false" aria-controls="r3">¿Qué pasa si el asistente no sabe responder?</button></h3>
+            <div id="r3" class="accordion-collapse collapse" data-bs-parent="#lista-preguntas"><div class="accordion-body">Pasa la conversación a una persona de tu equipo. Contigo definimos qué temas puede responder y cuáles no.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r4" aria-expanded="false" aria-controls="r4">¿Qué pasa con los datos de mis clientes?</button></h3>
+            <div id="r4" class="accordion-collapse collapse" data-bs-parent="#lista-preguntas"><div class="accordion-body">Antes de empezar acordamos qué información se necesita, para qué se usa y quién puede verla. Solo trabajamos con lo necesario para la tarea.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r5" aria-expanded="false" aria-controls="r5">¿Mi equipo tiene que saber de tecnología?</button></h3>
+            <div id="r5" class="accordion-collapse collapse" data-bs-parent="#lista-preguntas"><div class="accordion-body">No. Tu equipo sigue usando WhatsApp y sus programas de siempre. De lo técnico nos encargamos nosotros.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-5">
+            <h2>¿Qué tarea quieres dejar de hacer a mano?</h2>
+            <p class="bajada">Llena estos datos y se abre WhatsApp con el mensaje listo. Lo revisas y lo envías tú.</p>
+            <p class="nota">Esta página no guarda lo que escribes.</p>
+          </div>
+          <div class="col-lg-7">
+            <!-- Sin JavaScript también sirve: envía el campo "text" a WhatsApp. -->
+            <form id="formulario" class="formulario" action="https://wa.me/573008446583" method="get" target="_blank">
+              <div class="row g-3">
+                <div class="col-sm-6"><label class="form-label" for="nombre">Tu nombre</label>
+                  <input class="form-control" id="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre"><div class="invalid-feedback" id="e-nombre">Escribe tu nombre.</div></div>
+                <div class="col-sm-6"><label class="form-label" for="empresa">Tu empresa</label>
+                  <input class="form-control" id="empresa" autocomplete="organization" maxlength="80" required aria-describedby="e-empresa"><div class="invalid-feedback" id="e-empresa">Escribe el nombre de tu empresa.</div></div>
+                <div class="col-12"><label class="form-label" for="sector">Sector</label>
+                  <select class="form-select" id="sector" required aria-describedby="e-sector"><option value="">Escoge uno</option><option>Contabilidad y finanzas</option><option>Cartera y cobranzas</option><option>Salud</option><option>Comercio</option><option>Servicios</option><option>Industria y construcción</option><option>Educación</option><option>Restaurantes y turismo</option><option>Otro</option></select><div class="invalid-feedback" id="e-sector">Escoge un sector.</div></div>
+                <div class="col-12"><label class="form-label" for="tarea">¿Qué quieres automatizar?</label>
+                  <textarea class="form-control" id="tarea" name="text" rows="4" maxlength="600" required aria-describedby="e-tarea"></textarea><div class="invalid-feedback" id="e-tarea">Cuéntanos qué tarea quieres automatizar.</div></div>
+                <div class="col-12"><button class="btn boton-whatsapp" type="submit">Continuar en WhatsApp</button>
+                  <p class="aviso" id="aviso" role="status"></p></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div><p class="marca">STFLU</p><p>Automatización con IA para empresas.<br>Ibagué, Tolima, Colombia.</p></div>
+      <a class="pie-enlace" target="_blank" rel="noopener" href="https://wa.me/573008446583?text=Hola%2C%20STFLU.%20Quiero%20m%C3%A1s%20informaci%C3%B3n.">WhatsApp: +57 300 844 6583</a>
+    </div>
+  </footer>
+
+  <a class="btn boton-coral flotante d-lg-none" id="flotante" target="_blank" rel="noopener" href="https://wa.me/573008446583?text=Hola%2C%20STFLU.%20Quiero%20pedir%20una%20prueba%20para%20mi%20empresa.">Pedir prueba</a>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="js/main.js"></script>
