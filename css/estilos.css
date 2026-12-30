@@ -83,3 +83,48 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .red .red-marca { font: 600 19px var(--titulos); }
 .red-nodo rect { fill: var(--fondo-2); stroke: var(--linea); stroke-width: 2; }
 .red .red-estado { font-size: 15.5px; font-weight: 400; fill: var(--cian); }
+
+/* ---------- Secciones ---------- */
+.seccion { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.seccion-alterna { background: var(--fondo-2); }
+.bajada { max-width: 38rem; margin-top: 1rem; color: var(--suave); }
+
+/* Qué automatizamos: lo que pasa y lo que resulta */
+.flujos { list-style: none; margin: 2.5rem 0 0; padding: 0; }
+.flujos li { padding: 1.35rem 0; border-top: 1px solid var(--linea); }
+.flujos h3 { margin-bottom: .5rem; }
+.flujos p { margin: 0; color: var(--suave); }
+.flujos .resultado { position: relative; margin-top: .5rem; padding-left: 1.9rem; color: var(--texto); }
+.flujos .resultado::before { content: "→" / ""; position: absolute; left: 0; color: var(--cian); font-weight: 700; }
+@media (min-width: 768px) {
+  .flujos li { display: grid; grid-template-columns: 1fr 1.1fr 1.5fr; gap: 1.75rem; align-items: baseline; }
+  .flujos h3, .flujos .resultado { margin: 0; }
+}
+.otros { padding-top: 2rem; border-top: 1px solid var(--linea); }
+.otros p { margin: 0; color: var(--suave); }
+
+/* Antes y después */
+.comparar { height: 100%; padding: 1.6rem; border: 1px dashed var(--borde-campo); border-radius: 1.75rem; color: var(--suave); }
+.comparar ul { margin: 1rem 0 0; padding-left: 1.15rem; }
+.comparar li + li { margin-top: .7rem; }
+.comparar-despues { border: 2px solid var(--cian); background: var(--fondo-2); color: var(--texto); }
+.comparar-despues h3, .comparar-despues li::marker { color: var(--cian); }
+
+/* Pasos, unidos por una línea */
+.pasos { list-style: none; counter-reset: paso; margin: 2.5rem 0 0; padding: 0; }
+.pasos li { counter-increment: paso; position: relative; padding: 0 0 2rem 4.25rem; }
+.pasos li:last-child { padding-bottom: 0; }
+.pasos li::before { content: counter(paso); position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--cian); border-radius: 50%; background: var(--fondo); font-family: var(--titulos); }
+.pasos li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.5rem - 1px); top: 3rem; bottom: 0; width: 2px; background: var(--borde-campo); }
+.pasos h3 { padding-top: .6rem; }
+.pasos p { margin: 0; color: var(--suave); }
+@media (min-width: 992px) {
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .pasos li, .pasos li:last-child { padding: 4.25rem 2rem 0 0; }
+  .pasos li:not(:last-child)::after { left: 3rem; right: 0; top: calc(1.5rem - 1px); bottom: auto; width: auto; height: 2px; }
+}
+
+/* Cobro */
+.cobro { display: grid; gap: 1.5rem; justify-items: start; padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid var(--linea); border-radius: 2rem; background: radial-gradient(30rem 20rem at 100% 0, #0e5963, transparent) var(--fondo-2); }
+.cobro p { max-width: 38rem; margin: 1rem 0 0; }
+@media (min-width: 992px) { .cobro { grid-template-columns: 1fr auto; align-items: center; } }
