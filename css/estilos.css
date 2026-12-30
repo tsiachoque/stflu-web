@@ -43,6 +43,7 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .encabezado { background: var(--fondo); border-bottom: 1px solid var(--linea); }
 .marca { font-family: var(--titulos); font-weight: 600; font-size: 1.3rem; }
 .encabezado .marca, .encabezado .nav-link, .navbar-toggler { display: inline-flex; align-items: center; min-height: 44px; }
+.encabezado .marca { gap: .7rem; }
 .navbar-toggler { --bs-navbar-toggler-focus-width: 0; min-width: 48px; justify-content: center; border-color: var(--borde-campo); }
 .encabezado .nav-link { color: var(--texto); }
 .encabezado .nav-link:hover { color: var(--cian); }

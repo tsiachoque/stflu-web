@@ -1,13 +1,13 @@
 # Pendientes
 
 ## Antes de publicar
-- [ ] Poner el logo en `img/` (ideal: SVG o PNG sin fondo) y reemplazar el nombre "STFLU" del encabezado.
+- [x] Logo: símbolo en blanco (`img/simbolo.webp`) junto al nombre STFLU.
 - [x] Confirmar las respuestas de "Preguntas frecuentes" y la sección "Cobro por resultados" (Tomás las aprobó el 29 de diciembre de 2026).
-- [ ] Agregar la imagen para compartir en redes (`og:image`), cuando esté el logo.
+- [x] Imagen para compartir en redes: `img/compartir.jpg`.
 
 ## Después
 - [ ] Conectar el repositorio a GitHub y activar GitHub Pages.
-- [ ] Dominio propio en Hostinger. Al tenerlo, agregar `canonical` y `og:url`.
+- [ ] Dominio propio en Hostinger. Al tenerlo, cambiar `canonical`, `og:url` y `og:image` en `index.html`.
 
 ## Decisiones
 - La página habla a empresas de cualquier tamaño y sector.
