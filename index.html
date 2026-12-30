@@ -94,6 +94,75 @@
       </div>
     </section>
 
+    <section class="seccion seccion-alterna" id="ejemplos">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-5">
+            <h2>Así se ve en una conversación</h2>
+            <p class="bajada">Escoge un caso. Son conversaciones simuladas, con nombres y datos de ejemplo.</p>
+            <div class="nav casos" role="tablist" aria-label="Casos de ejemplo">
+              <button class="nav-link active" id="tab-cartera" data-bs-toggle="tab" data-bs-target="#panel-cartera" type="button" role="tab" aria-controls="panel-cartera" aria-selected="true">Cobrar cartera</button>
+              <button class="nav-link" id="tab-contable" data-bs-toggle="tab" data-bs-target="#panel-contable" type="button" role="tab" aria-controls="panel-contable" aria-selected="false" tabindex="-1">Pedir documentos</button>
+              <button class="nav-link" id="tab-citas" data-bs-toggle="tab" data-bs-target="#panel-citas" type="button" role="tab" aria-controls="panel-citas" aria-selected="false" tabindex="-1">Agendar citas</button>
+              <button class="nav-link" id="tab-gerencia" data-bs-toggle="tab" data-bs-target="#panel-gerencia" type="button" role="tab" aria-controls="panel-gerencia" aria-selected="false" tabindex="-1">Consultar ventas</button>
+            </div>
+          </div>
+          <div class="col-lg-7 tab-content" id="demo">
+            <div class="tab-pane show active" id="panel-cartera" role="tabpanel" aria-labelledby="tab-cartera" tabindex="0">
+              <div class="chat">
+                <div class="chat-titulo"><strong>Empresa con cartera pendiente</strong><span class="etiqueta">Ejemplo</span></div>
+                <ul>
+                  <li class="asistente" style="--i:0"><span>Asistente</span>Hola, Laura. Te recordamos que la factura 1024 venció ayer. ¿Quieres que acordemos una fecha de pago?</li>
+                  <li class="persona" style="--i:1"><span>Cliente</span>Hola, sí. Puedo pagar el viernes.</li>
+                  <li class="asistente" style="--i:2"><span>Asistente</span>Perfecto, queda anotado para el viernes. ¿Te envío ese día un recordatorio con los datos de pago?</li>
+                  <li class="persona" style="--i:3"><span>Cliente</span>Sí, por favor.</li>
+                  <li class="asistente" style="--i:4"><span>Asistente</span>Listo. El equipo de cartera ya puede ver el acuerdo. ¡Gracias, Laura!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tab-pane" id="panel-contable" role="tabpanel" aria-labelledby="tab-contable" tabindex="0">
+              <div class="chat">
+                <div class="chat-titulo"><strong>Empresa contable</strong><span class="etiqueta">Ejemplo</span></div>
+                <ul>
+                  <li class="asistente" style="--i:0"><span>Asistente</span>Hola, Andrés. Para cerrar el mes nos faltan dos documentos: el extracto bancario y las facturas de compra.</li>
+                  <li class="persona" style="--i:1"><span>Cliente</span>Te mando el extracto de una vez.</li>
+                  <li class="asistente" style="--i:2"><span>Asistente</span>Recibido, ya quedó en tu carpeta. Solo faltan las facturas de compra.</li>
+                  <li class="persona" style="--i:3"><span>Cliente</span>Las tengo mañana.</li>
+                  <li class="asistente" style="--i:4"><span>Asistente</span>Muy bien. Mañana en la tarde te escribo para recordártelo.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tab-pane" id="panel-citas" role="tabpanel" aria-labelledby="tab-citas" tabindex="0">
+              <div class="chat">
+                <div class="chat-titulo"><strong>Empresa de servicios</strong><span class="etiqueta">Ejemplo</span></div>
+                <ul>
+                  <li class="persona" style="--i:0"><span>Cliente</span>Buenas, ¿tienen cita para esta semana?</li>
+                  <li class="asistente" style="--i:1"><span>Asistente</span>¡Hola! Sí. Tengo libre el jueves a las 10:00 a. m. o el viernes a las 3:00 p. m. ¿Cuál te sirve?</li>
+                  <li class="persona" style="--i:2"><span>Cliente</span>El jueves.</li>
+                  <li class="asistente" style="--i:3"><span>Asistente</span>¿A nombre de quién la dejo?</li>
+                  <li class="persona" style="--i:4"><span>Cliente</span>Camila Torres.</li>
+                  <li class="asistente" style="--i:5"><span>Asistente</span>Lista, Camila: jueves a las 10:00 a. m. Te recuerdo el día anterior.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tab-pane" id="panel-gerencia" role="tabpanel" aria-labelledby="tab-gerencia" tabindex="0">
+              <div class="chat">
+                <div class="chat-titulo"><strong>Gerencia de una empresa</strong><span class="etiqueta">Ejemplo</span></div>
+                <ul>
+                  <li class="persona" style="--i:0"><span>Gerente</span>¿Cómo nos fue hoy?</li>
+                  <li class="asistente" style="--i:1"><span>Asistente</span>Hoy hubo 18 ventas por $4.200.000 en total. El producto más vendido fue el A.</li>
+                  <li class="persona" style="--i:2"><span>Gerente</span>¿Quedó algo pendiente?</li>
+                  <li class="asistente" style="--i:3"><span>Asistente</span>Sí: 3 cotizaciones sin respuesta. ¿Les envío un mensaje de seguimiento?</li>
+                  <li class="persona" style="--i:4"><span>Gerente</span>Hazlo.</li>
+                  <li class="asistente" style="--i:5"><span>Asistente</span>Enviado. Mañana te cuento quién respondió.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="seccion" id="antes-despues">
       <div class="container">
         <h2>Lo que cambia en el día a día</h2>

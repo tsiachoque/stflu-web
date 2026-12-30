@@ -128,3 +128,23 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .cobro { display: grid; gap: 1.5rem; justify-items: start; padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid var(--linea); border-radius: 2rem; background: radial-gradient(30rem 20rem at 100% 0, #0e5963, transparent) var(--fondo-2); }
 .cobro p { max-width: 38rem; margin: 1rem 0 0; }
 @media (min-width: 992px) { .cobro { grid-template-columns: 1fr auto; align-items: center; } }
+
+/* ---------- Demo de chat ---------- */
+.casos { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: 1.5rem; }
+.casos .nav-link { min-height: 52px; padding: .6rem .8rem; border: 1px solid var(--borde-campo); border-radius: 1rem; color: var(--texto); font-weight: 600; text-align: left; line-height: 1.25; }
+.casos .nav-link:hover { border-color: var(--cian); }
+.casos .nav-link.active { border-color: var(--cian); background: var(--cian); color: var(--fondo); }
+@media (min-width: 992px) { .casos { grid-template-columns: 1fr; max-width: 20rem; } }
+
+.chat { min-height: 34rem; padding: 1.1rem; border: 1px solid var(--linea); border-radius: 1.75rem; background: var(--fondo); }
+.tab-pane { border-radius: 1.75rem; }
+.chat-titulo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--linea); }
+.etiqueta { padding: .15rem .7rem; border: 1px solid var(--cian); border-radius: 1rem; color: var(--cian); font-size: .875rem; }
+.chat ul { display: flex; flex-direction: column; gap: .7rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.chat li { max-width: 85%; padding: .65rem 1rem; border-radius: 1.2rem; font-size: 1rem; line-height: 1.45; }
+.chat li span { display: block; font-size: .8125rem; font-weight: 700; }
+.chat .persona { align-self: flex-start; border-bottom-left-radius: .3rem; background: var(--linea); }
+.chat .asistente { align-self: flex-end; border-bottom-right-radius: .3rem; background: #c9f5ed; color: var(--fondo); }
+.animar .active li { animation: aparecer .35s ease-out both; animation-delay: calc(var(--i) * .55s + .15s); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(.6rem); } }
+@media (min-width: 768px) { .chat { padding: 1.5rem; } .chat li { max-width: 72%; } }
